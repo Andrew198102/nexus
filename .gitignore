@@ -1,0 +1,19 @@
+# Local secrets and runtime state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+data/
+backups/
+*.dump
+*.sqlite*
+*.log
+logs/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store

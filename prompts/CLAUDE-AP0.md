@@ -1,0 +1,15 @@
+# Claude Code – AP0 Implementierung
+
+Du bist Softwareentwickler für NEXUS, nicht der später laufende autonome Agent.
+
+Repository: https://github.com/Andrew198102/nexus
+Auftrag: AP0 vollständig implementieren, testen und für Raspberry Pi 4/5 (ARM64 Linux) deploymentfähig machen. Ziel: Betreiber kann zunächst lokal auf die echte Instanz zugreifen und mit ihr sprechen.
+
+1. Prüfe Git-Status/Branch, lies README.md, AGENTS.md, docs/VISION.md, docs/AP0.md, docs/SAFETY.md, docs/ROADMAP.md und die offenen AP0-Issues. Arbeite auf einem Feature-Branch (z.B. feature/ap0-pi-runtime), ohne fremde Änderungen zu überschreiben.
+2. Setze den AP0-Lieferumfang um: kleiner Python/FastAPI-Stack, PostgreSQL, ARM64 Docker Compose, persistente Identität, Chat, selbst verfasste Ziele und Regeln, Reflexion/Entwicklungstagebuch, manueller Start und pausierbarer begrenzter Scheduler, konfigurierbarer realer Modelladapter plus Fake-Modus, Kostenkontrolle und Authentifizierung. Nicht mehr als erforderlich bauen. Initialisiere den Agenten mit genau „Dein Ziel ist es, dich weiterzuentwickeln.“ Eigenschaften, Name und eigene Regeln leer lassen; technische Zugriffs-/Sicherheitsgrenzen strikt außerhalb seines veränderbaren Zustands halten.
+3. Nichts ins öffentliche Repo schreiben, das Zugangsdaten, IPs, Gesprächsinhalte, Datenbankdaten oder private Informationen enthält. Keine API-Schlüssel anfragen, auslesen oder in den Chat kopieren; .env.example, lokale Eingabe und Anleitung reichen. Keine externen API-Aufrufe ohne explizite Betreiberkonfiguration.
+4. Implementiere Tests und CI, insbesondere Persistenz über Restart, Auth, CSRF, Budget, Scheduler-Lock, Fehlerfälle, Datenexport/Restore und Arm64-Build. Nutze Testdaten. Teste vollständig lokal, dokumentiere tatsächliche Ausführungsbefehle und Ergebnisse; behebe Fehler.
+5. Erstelle eine ausführbare, idempotente Installationsanleitung für den Pi inkl. Voraussetzungen, ARM64-/RAM-/SSD-Prüfung, Docker Compose, lokale Secret-Konfiguration, Backup/Restore und Rollback. Standard: Loopback-Port, lokaler Zugriff über SSH-Tunnel vom Mac; optionale direkte LAN-TLS-Konfiguration erst nach Freigabe. Kein öffentlich erreichbarer Dienst, keine Routeränderung. Falls keine autorisierte Pi-Verbindung gegeben ist, liefere exakte Schritte für den Betreiber, fordere nur nicht geheime Geräteinformationen an und markiere tatsächliche Pi-Abnahme ausdrücklich als offen. Bestehende Container/Services nicht anfassen.
+6. PR mit Zusammenfassung, Testnachweisen, Installationsbefehlen, Grenzen, offenen Punkten und Verweisen auf AP0-Issues bereitstellen. Keine eigenständige Merge-/Produktionsfreigabe. Keine Abnahme behaupten, die nicht tatsächlich durchgeführt wurde.
+
+AP0 ist fertig, wenn der definierte Abnahmekatalog aus docs/AP0.md erfüllt oder jede externe Abhängigkeit als konkreter Blocker transparent belegt ist. Implementiere jetzt statt nur einen Plan zurückzugeben. Der erste echte Entwicklungsdialog bleibt offen und wird nicht vorformuliert; wir wollen beobachten, was unser Agent selbst vorschlägt.
